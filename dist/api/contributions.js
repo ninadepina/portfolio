@@ -1,0 +1,76 @@
+const USERNAME = 'ninadepina';
+const query = `
+  query ($username: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $username) {
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              contributionLevel
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+const levels = {
+    NONE: 0,
+    FIRST_QUARTILE: 1,
+    SECOND_QUARTILE: 2,
+    THIRD_QUARTILE: 3,
+    FOURTH_QUARTILE: 4,
+};
+export default {
+    async fetch() {
+        const token = process.env.GITHUB_TOKEN;
+        if (!token) {
+            return Response.json({ error: 'GitHub token is missing.' }, { status: 500 });
+        }
+        const to = new Date();
+        const from = new Date(to);
+        from.setDate(from.getDate() - 26 * 7);
+        const response = await fetch('https://api.github.com/graphql', {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                query,
+                variables: {
+                    username: USERNAME,
+                    from: from.toISOString(),
+                    to: to.toISOString(),
+                },
+            }),
+        });
+        if (!response.ok) {
+            return Response.json({ error: 'Failed to fetch GitHub contributions.' }, { status: response.status });
+        }
+        const result = await response.json();
+        const calendar = result.data?.user?.contributionsCollection.contributionCalendar;
+        if (result.errors || !calendar) {
+            return Response.json({ error: 'Could not retrieve GitHub contributions.' }, { status: 502 });
+        }
+        const days = calendar.weeks
+            .slice(-26)
+            .flatMap(week => week.contributionDays)
+            .map(({ date, contributionCount, contributionLevel }) => ({
+            date,
+            count: contributionCount,
+            level: levels[contributionLevel] ?? 0,
+        }));
+        return Response.json({
+            total: calendar.totalContributions,
+            days,
+        }, {
+            headers: {
+                'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400',
+            },
+        });
+    },
+};
