@@ -324,7 +324,7 @@ button {
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* ───────── Hero ───────── */
@@ -729,8 +729,12 @@ button {
 }
 .job {
   position: relative;
-  display: grid;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.job>:last-child{
+  margin-top: 8px;
 }
 .job__dot {
   position: absolute;
@@ -742,7 +746,7 @@ button {
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
-.job--past .job__dot {
+.job--intern .job__dot {
   background: var(--accent-alt);
   box-shadow: 0 0 0 4px rgba(224, 69, 123, 0.15);
 }
@@ -854,7 +858,6 @@ button {
 .activity p {
   font-size: 10.5px;
   color: var(--faint);
-  margin-top: 2px;
 }
 .activity .ok .ico {
   color: var(--green);
