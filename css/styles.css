@@ -785,6 +785,7 @@ button {
   aspect-ratio: 1;
   border-radius: 3px;
   background: var(--lv0);
+  transition: background 0.3s ease;
 }
 .contrib i[data-l='1'] {
   background: var(--lv1);
@@ -863,6 +864,35 @@ button {
 }
 .activity .maint .ico {
   color: var(--accent-alt);
+}
+.activity a:hover strong {
+  color: var(--accent);
+}
+.activity li.empty {
+  display: block;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+.activity .skeleton i {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--lv0);
+}
+.activity .skeleton b,
+.activity .skeleton span {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--lv0);
+}
+.activity .skeleton b {
+  width: 60%;
+  margin-bottom: 8px;
+}
+.activity .skeleton span {
+  width: 90%;
 }
 
 /* Contact */

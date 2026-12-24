@@ -489,27 +489,18 @@
             </article>
             <article class="card">
               <p class="cmd"><span class="p">$</span> recent --activity</p>
-              <ul class="activity">
-                <li class="ok">
-                  <svg class="ico"><use href="#i-check" /></svg>
-                  <div>
-                    <strong>Merged PR in vercel/next.js</strong>
-                    <p>Fixed a hydration mismatch in the app router's parallel routes.</p>
-                  </div>
+              <ul class="activity" id="activity" aria-busy="true">
+                <li class="skeleton" aria-hidden="true">
+                  <i></i>
+                  <div><b></b><span></span></div>
                 </li>
-                <li class="open">
-                  <svg class="ico"><use href="#i-dot" /></svg>
-                  <div>
-                    <strong>Opened issue in nodejs/undici</strong>
-                    <p>Reported a memory leak under high-concurrency fetch requests.</p>
-                  </div>
+                <li class="skeleton" aria-hidden="true">
+                  <i></i>
+                  <div><b></b><span></span></div>
                 </li>
-                <li class="maint">
-                  <svg class="ico"><use href="#i-dot" /></svg>
-                  <div>
-                    <strong>Maintainer of devflow-cli</strong>
-                    <p>340+ stars, published on npm, used in three internal build pipelines.</p>
-                  </div>
+                <li class="skeleton" aria-hidden="true">
+                  <i></i>
+                  <div><b></b><span></span></div>
                 </li>
               </ul>
             </article>

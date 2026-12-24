@@ -1,5 +1,3 @@
-const USERNAME = 'ninadepina';
-
 const query = `
   query ($username: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $username) {
@@ -50,8 +48,9 @@ const levels: Record<string, number> = {
 export default {
   async fetch(): Promise<Response> {
     const token = process.env.GITHUB_TOKEN;
+    const username = process.env.GITHUB_USERNAME;
 
-    if (!token) {
+    if (!token || !username) {
       return Response.json({ error: 'GitHub token is missing.' }, { status: 500 });
     }
 
@@ -69,7 +68,7 @@ export default {
       body: JSON.stringify({
         query,
         variables: {
-          username: USERNAME,
+          username: username,
           from: from.toISOString(),
           to: to.toISOString(),
         },
@@ -92,8 +91,8 @@ export default {
     }
 
     const days = calendar.weeks
-      .slice(-26)
       .flatMap(week => week.contributionDays)
+      .slice(-26 * 7)
       .map(({ date, contributionCount, contributionLevel }) => ({
         date,
         count: contributionCount,
