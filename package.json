@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && esbuild src/main.ts --bundle --minify --target=es2020 --outdir=dist && esbuild css/styles.css --minify --outfile=dist/styles.css",
-    "watch": "tsc --watch",
+    "build": "tsc --noEmit && tsc --noEmit -p api && esbuild src/main.ts src/project.ts --bundle --minify --target=es2020 --outdir=dist && esbuild css/styles.css --minify --outfile=dist/styles.css",
+    "watch": "tsc --noEmit --watch --preserveWatchOutput",
     "serve": "npx serve .",
-    "dev:all": "concurrently -k -n js,css,vercel \"esbuild src/main.ts --bundle --minify --target=es2020 --outdir=dist --watch\" \"esbuild css/styles.css --minify --outfile=dist/styles.css --watch\" \"vercel dev\""
+    "dev:all": "concurrently -k -n js,css,vercel \"esbuild src/main.ts src/project.ts --bundle --minify --target=es2020 --outdir=dist --watch\" \"esbuild css/styles.css --minify --outfile=dist/styles.css --watch\" \"vercel dev\""
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "concurrently": "^10.1.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.6.0"

@@ -260,4 +260,8 @@ const init = (): void => {
   mount.append(renderProject(project, next));
 };
 
-init();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
